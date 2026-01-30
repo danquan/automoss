@@ -32,7 +32,7 @@ HOSTNAME = os.getenv("HOST_NAME")
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 # Specify local/testing server hosts
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
@@ -107,7 +107,7 @@ if not is_testing():
         'NAME': os.getenv("DB_NAME"),
 
         'HOST': os.getenv("DB_HOST"),
-        'PORT': '3306',
+        'PORT': os.getenv("DB_PORT", '3306'),
         'USER': os.getenv("DB_USER"),
         'PASSWORD': os.getenv("DB_PASSWORD")
     }
