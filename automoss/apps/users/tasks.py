@@ -16,5 +16,9 @@ def send_emails(from_email, recipients, subject, body, html):
             to=[recipient],
             body=body
         )
+        logger.info(f'Email recipients: {recipients}')
+        logger.info(f'Email subject: {subject}')
+        logger.info(f'Email body: {body}')
+        logger.info(f'Email html: {html}')
         email.attach_alternative(html, "text/html")
         email.send(fail_silently=True)

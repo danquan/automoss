@@ -14,6 +14,8 @@ from .tasks import send_emails
 from ...settings import (
     UUID_LENGTH,
 )
+import logging
+logger = logging.getLogger(__name__)
 
 
 class UserManager(BaseUserManager):
@@ -190,6 +192,11 @@ class User(AbstractBaseUser):
         html = render_to_string(html_template, context)
         recipients = [str(self.primary_email_address)]
 
+        logger.info(f'Email recipients: {recipients}')
+        logger.info(f'Email subject: {subject}')
+        logger.info(f'Email body: {body}')
+        logger.info(f'Email html: {html}')
+
         # Add to recipient list if broadcast
         if broadcast:
             recipients += [str(email)
@@ -244,6 +251,11 @@ class Email(models.Model):
         html = render_to_string(html_template, context)
         recipients = [str(self.email_address)]
 
+        logger.info(f'Email recipients: {recipients}')
+        logger.info(f'Email subject: {subject}')
+        logger.info(f'Email body: {body}')
+        logger.info(f'Email html: {html}')
+        
         # Send emails asynchronously
         send_emails.apply_async(kwargs={
             'from_email': settings.DEFAULT_FROM_EMAIL,
