@@ -4,10 +4,43 @@ services:
     build: .
     volumes:
       - media_data:/app/media
-      - sql_data:/var/lib/mysql
     ports:
       - 8000:80
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - redis
+      - mysql
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: automoss
+      MYSQL_USER: automoss
+      MYSQL_PASSWORD: password
+    ports:
+      - "3306:3306"
+    networks:
+      - mysql
+    volumes:
+      - sql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    networks:
+      - redis
+networks:
+  redis:
+  mysql:
 volumes:
   media_data:
   sql_data:
-  
